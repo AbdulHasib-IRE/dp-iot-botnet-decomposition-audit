@@ -1,0 +1,2 @@
+device,eps,both_correct,both_wrong,rf_only_correct,dp_only_correct,rf_accuracy,dp_accuracy,n_total
+Ecobee_Thermostat,1.0,3975,0,992,0,1.0,0.8002818602778337,4967

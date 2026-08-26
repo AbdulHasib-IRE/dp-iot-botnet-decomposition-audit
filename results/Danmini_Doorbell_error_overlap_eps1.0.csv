@@ -1,0 +1,2 @@
+device,eps,both_correct,both_wrong,rf_only_correct,dp_only_correct,rf_accuracy,dp_accuracy,n_total
+Danmini_Doorbell,1.0,8308,1,751,0,0.9998896247240618,0.9169977924944812,9060

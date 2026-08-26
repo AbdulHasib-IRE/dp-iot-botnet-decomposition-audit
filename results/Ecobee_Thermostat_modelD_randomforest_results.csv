@@ -1,0 +1,4 @@
+seed,test_accuracy,test_macro_f1,test_macro_precision,test_macro_recall,train_time_sec,f1_class_0_benign,f1_class_1_gafgyt_combo,f1_class_2_gafgyt_junk,f1_class_3_gafgyt_scan,f1_class_4_gafgyt_tcp,f1_class_5_gafgyt_udp,f1_class_6_mirai_ack,f1_class_7_mirai_scan,f1_class_8_mirai_syn,f1_class_9_mirai_udp,f1_class_10_mirai_udpplain
+42,1.0,1.0,1.0,1.0,12.52165937423706,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+123,1.0,1.0,1.0,1.0,12.228644609451294,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+2026,1.0,1.0,1.0,1.0,12.457211971282959,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
