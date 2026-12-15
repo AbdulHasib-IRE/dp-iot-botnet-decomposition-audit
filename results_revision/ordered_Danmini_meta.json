@@ -1,0 +1,78 @@
+{
+ "gap": 0.01,
+ "per_class": {
+  "benign": {
+   "rows_after_dedup": 40395,
+   "train": 28276,
+   "val": 5656,
+   "test": 5657
+  },
+  "gafgyt_combo": {
+   "rows_after_dedup": 59718,
+   "train": 1400,
+   "val": 300,
+   "test": 300
+  },
+  "gafgyt_junk": {
+   "rows_after_dedup": 29068,
+   "train": 1400,
+   "val": 300,
+   "test": 300
+  },
+  "gafgyt_scan": {
+   "rows_after_dedup": 29849,
+   "train": 1400,
+   "val": 300,
+   "test": 300
+  },
+  "gafgyt_tcp": {
+   "rows_after_dedup": 85227,
+   "train": 1400,
+   "val": 300,
+   "test": 300
+  },
+  "gafgyt_udp": {
+   "rows_after_dedup": 100182,
+   "train": 1400,
+   "val": 300,
+   "test": 300
+  },
+  "mirai_ack": {
+   "rows_after_dedup": 102195,
+   "train": 1400,
+   "val": 300,
+   "test": 300
+  },
+  "mirai_scan": {
+   "rows_after_dedup": 107685,
+   "train": 1400,
+   "val": 300,
+   "test": 300
+  },
+  "mirai_syn": {
+   "rows_after_dedup": 122573,
+   "train": 1400,
+   "val": 300,
+   "test": 300
+  },
+  "mirai_udp": {
+   "rows_after_dedup": 237665,
+   "train": 1400,
+   "val": 300,
+   "test": 300
+  },
+  "mirai_udpplain": {
+   "rows_after_dedup": 81982,
+   "train": 1400,
+   "val": 300,
+   "test": 300
+  }
+ },
+ "near_dup_share_test": 0.06919256093334873,
+ "median_nn_distance_test": 0.01922610934805759,
+ "n": [
+  42276,
+  8656,
+  8657
+ ]
+}

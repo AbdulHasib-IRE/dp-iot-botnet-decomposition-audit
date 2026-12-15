@@ -1,2 +1,76 @@
 # dp-iot-botnet-decomposition-audit
-Official code for "Decomposing the Utility Cost of Differentially Private IoT Botnet Detection" (IEEE TDSC). Implements DP-SGD, zero-noise controls, clipping sweeps, privacy accounting, and adversarial diagnostics on N-BaIoT and CICIoT2023.
+
+Code and results for a controlled decomposition of the utility cost of differentially private training in IoT botnet detection. A single multilayer perceptron is trained with Adam inside the Opacus clipping-and-noise mechanism (DP-Adam) on two N-BaIoT devices (Danmini Doorbell, Ecobee Thermostat) and a Mirai/benign subset of CICIoT2023, and the private-training deficit is split into the steps that produce it: the Opacus wrapper, Poisson sampling, per-example clipping and noise. The revision adds matched sampling and step-budget controls, a validation-only clipping threshold, validation-only tuning of both models, five repeated splits and a capture-ordered split, with five seeds per configuration, paired tests, Holm correction and a fixed equivalence margin.
+
+Associated manuscript: *Decomposing the utility cost of differentially private IoT botnet detection: clipping, noise and training budget across splits and tuning* (in preparation for journal submission).
+
+Author: Abdul Hasib ([ORCID 0009-0000-6630-4240](https://orcid.org/0009-0000-6630-4240)), Department of Internet of Things and Robotics Engineering, University of Frontier Technology, Bangladesh.
+
+## Contents
+
+| File or folder | What it holds |
+|---|---|
+| `DP_IoT_Sweep_STI2026.ipynb` | N-BaIoT pipeline: download, extraction, deduplication with a label-conflict check, per-class capping (seed 42), stratified 70/15/15 split and training-only z-scoring; first experiments |
+| `DP_IoT_Sweep_JOURNAL2026.ipynb` | Five-seed replication on N-BaIoT, the CICIoT2023 pipeline (download, deduplication, capping, split), and the secondary diagnostics (membership inference, private random forest, explanation faithfulness, nearest-neighbour audit) |
+| `DP_IoT_Revision2027.ipynb` | All revision experiments, statistics and export (Cells 1 to 12, 723 training runs) |
+| `results_original/` | Result tables written by the two earlier notebooks |
+| `results_revision/` | One JSON file per revision run (723), the master tables, statistics, registry and split metadata |
+| `requirements.txt` | Library versions recorded in the revision sessions |
+| `CITATION.cff`, `.zenodo.json` | Citation and archive metadata |
+
+## Data
+
+The raw data are public and are not redistributed here.
+
+- **N-BaIoT** (Meidan et al., 2018), UCI Machine Learning Repository: https://archive.ics.uci.edu/dataset/442/detection+of+iot+botnet+attacks+n+baiot. Devices used: Danmini Doorbell and Ecobee Thermostat, benign traffic plus five Gafgyt and five Mirai attack files each, 115 features.
+- **CICIoT2023** (Neto et al., 2023), Canadian Institute for Cybersecurity: https://www.unb.ca/cic/datasets/iotdataset-2023.html. Files used: benign, `Mirai-greeth_flood`, `Mirai-greip_flood` and `Mirai-udpplain` from the CSV release, 39 features. Downloading requires registration on the CIC site; the notebook expects you to paste your own session token where it says `<PASTE-YOUR-OWN-CIC-SESSION-TOKEN>`.
+
+Every split is rebuilt deterministically from the raw files:
+
+| Split | Built by | Seeds |
+|---|---|---|
+| Original stratified 70/15/15 | STI notebook (N-BaIoT), JOURNAL notebook Cell 9 (CICIoT2023) | split seed 42 |
+| Five repeated stratified splits | Revision notebook, Cell 7 | 11, 22, 33, 44, 55 |
+| Capture-ordered (N-BaIoT) and file-ordered (CICIoT2023) | Revision notebook, Cell 8 | stored order, 1% gap at each boundary |
+
+Revision Cell 7 rebuilds the original split from the capped pools and confirms that it is identical to the stored arrays on all three subsets. The split sizes, class counts and near-duplicate shares are in `results_revision/cell7_split_info.json` and `results_revision/ordered_*_meta.json`.
+
+## Reproducing the revision
+
+1. Run the STI and JOURNAL notebooks to obtain the processed arrays under `Research/DP_IoT_Sweep_JOURNAL2026/data/<subset>/` on Google Drive, or point `SRC_JOURNAL` in Cell 1 of the revision notebook to your own copy.
+2. Open `DP_IoT_Revision2027.ipynb` in Google Colab with a GPU runtime and run Cell 1, then Cells 2 to 12 in order. Every long cell stops after about 40 minutes and resumes from the saved results when run again; Cells 7 to 12 contain their own setup and can be run after a runtime restart.
+3. Cell 10 recomputes every statistic from the per-run files, Cell 11 prints the master tables and Cell 12 writes the export archive.
+
+Training seeds are 7, 42, 99, 123 and 2026; the tuning search uses selection seed 1, which is not an evaluation seed. All runs were recorded on a Tesla T4 with Python 3.13, PyTorch 2.14.1, Opacus 1.6.0, scikit-learn 1.6.1 and NumPy 2.4.6, and took 4.71 hours of recorded training time.
+
+## Result files
+
+`results_revision/all_runs.csv` lists every run with its settings and scores, one row per run. Run names encode the experiment:
+
+| Prefix | Experiment |
+|---|---|
+| `wrap_{subset}_{B,W0,W1,C,A}_s{seed}` | Decomposition chain at eps = 1 |
+| `sweep_{subset}_eps{e}_s{seed}` | Budgets 0.1, 0.5, 2 and 5 |
+| `mech_{subset}_{Ccls,Bunw,Cunw}_s{seed}` | Class-weighting probe (exploratory) |
+| `mq_{subset}_{B,C,A{e}}_s{seed}` | Matched steps per epoch |
+| `long_{subset}_{B,C}_s{seed}` | Matched step budget (exploratory) |
+| `clip_{subset}_C{c}_s{seed}` | Clipping threshold sweep at eps = 1 |
+| `rsplit_{subset}_sp{split}_{arm}` | Repeated splits |
+| `ord_{subset}_{arm}_s{seed}` | Ordered split (arm D is the random forest) |
+| `tune_{subset}_{B,A}_{config}_s1` | Tuning search on validation |
+| `tuned_{subset}_{B,A}_s{seed}` | Tuned configurations, five seeds |
+
+Each run file stores the noise multiplier, the privacy spent, the share of clipped per-sample gradients, the best and last validation macro-F1, test accuracy, macro precision, macro recall, macro-F1 and per-class F1 at the best-validation and last-epoch checkpoints, and the per-epoch history. `stats_all.csv` holds the 168 paired tests (mean difference, 95% confidence interval, p, paired effect size, Holm-corrected p), `stats_tost.csv` the equivalence tests, `summary_tables.csv` the master tables and `registry.json` the protocol, accountant analysis and every summary in machine-readable form.
+
+## Privacy scope
+
+The guarantee is record-level, $(\epsilon, \delta)$ with $\delta = 10^{-5}$, computed by the Opacus PRV accountant over all training epochs. Standardisation statistics and class weights are computed from training data without noise, and the tuned configurations are the best of 24 private runs, so neither falls under the single-run guarantee. Checkpoint selection uses validation data only.
+
+## Licence and citation
+
+Code is released under the MIT licence (`LICENSE`). If you use this repository, please cite it using `CITATION.cff`.
+
+## Changelog
+
+- **v2.0.0** (December 2026): revision experiments (`DP_IoT_Revision2027.ipynb`, `results_revision/`); original results moved to `results_original/`; notebook outputs cleared; the CICIoT2023 session token in the JOURNAL notebook replaced by a placeholder.
+- **v1.0.0** (August 2026): original notebooks and results.

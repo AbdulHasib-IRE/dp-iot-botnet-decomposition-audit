@@ -1,0 +1,9 @@
+# Versions recorded in the revision sessions (Google Colab, Tesla T4, Python 3.13).
+# pandas, scipy and matplotlib were used at the versions preinstalled in that Colab image.
+torch==2.14.1
+opacus==1.6.0
+scikit-learn==1.6.1
+numpy==2.4.6
+pandas
+scipy
+matplotlib

@@ -1,0 +1,36 @@
+{
+ "gap": 0.01,
+ "per_class": {
+  "benign": {
+   "rows_after_dedup": 360846,
+   "train": 14000,
+   "val": 3000,
+   "test": 3000
+  },
+  "mirai_greeth_flood": {
+   "rows_after_dedup": 33412,
+   "train": 1400,
+   "val": 300,
+   "test": 300
+  },
+  "mirai_greip_flood": {
+   "rows_after_dedup": 35028,
+   "train": 1400,
+   "val": 300,
+   "test": 300
+  },
+  "mirai_udpplain": {
+   "rows_after_dedup": 36368,
+   "train": 1400,
+   "val": 300,
+   "test": 300
+  }
+ },
+ "near_dup_share_test": 0.0015384615384615385,
+ "median_nn_distance_test": 0.3523981475092657,
+ "n": [
+  18200,
+  3900,
+  3900
+ ]
+}

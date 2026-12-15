@@ -1,0 +1,18 @@
+{
+ "Danmini": {
+  "rows_shared_across_splits": 6,
+  "shared_rows_with_different_labels": 0,
+  "class_pairs_of_shared_conflicts": {},
+  "capped_rows": 60395,
+  "capped_feature_groups_with_conflicting_subtype": 0,
+  "capped_rows_inside_conflicting_groups": 0
+ },
+ "Ecobee": {
+  "rows_shared_across_splits": 27,
+  "shared_rows_with_different_labels": 0,
+  "class_pairs_of_shared_conflicts": {},
+  "capped_rows": 33111,
+  "capped_feature_groups_with_conflicting_subtype": 0,
+  "capped_rows_inside_conflicting_groups": 0
+ }
+}

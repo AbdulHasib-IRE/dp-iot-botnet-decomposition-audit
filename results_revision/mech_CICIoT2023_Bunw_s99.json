@@ -1,0 +1,38 @@
+{
+ "mode": "plain",
+ "seed": 99,
+ "clip": 1.0,
+ "weighted": false,
+ "poisson": true,
+ "best_epoch": 30,
+ "best_val_macro_f1": 0.914161944417009,
+ "test_best": {
+  "accuracy": 0.9758974358974359,
+  "macro_f1": 0.921579532814238,
+  "macro_precision": 0.9224330357142857,
+  "macro_recall": 0.9216666666666666,
+  "per_class_f1": [
+   1.0,
+   0.8379310344827586,
+   0.8483870967741935,
+   1.0
+  ]
+ },
+ "test_last": {
+  "accuracy": 0.9758974358974359,
+  "macro_f1": 0.921579532814238,
+  "macro_precision": 0.9224330357142857,
+  "macro_recall": 0.9216666666666666,
+  "per_class_f1": [
+   1.0,
+   0.8379310344827586,
+   0.8483870967741935,
+   1.0
+  ]
+ },
+ "clip_fraction": null,
+ "clip_fraction_per_class": null,
+ "mean_grad_norm_per_class": null,
+ "train_time_sec": 8.157872915267944,
+ "name": "mech_CICIoT2023_Bunw_s99"
+}

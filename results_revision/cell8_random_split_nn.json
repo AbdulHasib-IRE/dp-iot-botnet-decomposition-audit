@@ -1,0 +1,20 @@
+{
+ "Danmini": {
+  "near_dup_share_test": 0.06611479028697571,
+  "n_near_dup": 599,
+  "n_test": 9060,
+  "median_nn_distance_test": 0.01617131153218252
+ },
+ "Ecobee": {
+  "near_dup_share_test": 0.13972216629756393,
+  "n_near_dup": 694,
+  "n_test": 4967,
+  "median_nn_distance_test": 0.15279709273398157
+ },
+ "CICIoT2023": {
+  "near_dup_share_test": 0.0,
+  "n_near_dup": 0,
+  "n_test": 3900,
+  "median_nn_distance_test": 0.4549266600574223
+ }
+}

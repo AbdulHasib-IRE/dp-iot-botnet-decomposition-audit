@@ -1,0 +1,24 @@
+{
+  "title": "dp-iot-botnet-decomposition-audit: code and results for decomposing the utility cost of differentially private IoT botnet detection",
+  "upload_type": "software",
+  "version": "2.0.0",
+  "description": "<p>Code and per-run results for a controlled decomposition of the utility cost of differentially private training (DP-Adam with the Opacus clipping-and-noise mechanism) in IoT botnet detection on two N-BaIoT devices and a CICIoT2023 Mirai/benign subset. The revision separates the Opacus wrapper, Poisson sampling, per-example clipping and noise, adds matched sampling and step-budget controls, validation-only clipping-threshold selection and tuning, five repeated splits and a capture-ordered split, with five seeds per configuration, paired tests, Holm correction and a fixed equivalence margin. The raw datasets are public and are not redistributed; the notebooks rebuild every split deterministically.</p>",
+  "creators": [
+    {
+      "name": "Hasib, Abdul",
+      "affiliation": "Department of Internet of Things and Robotics Engineering, University of Frontier Technology, Bangladesh",
+      "orcid": "0009-0000-6630-4240"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "differential privacy",
+    "IoT botnet detection",
+    "gradient clipping",
+    "privacy accounting",
+    "intrusion detection",
+    "N-BaIoT",
+    "CICIoT2023"
+  ]
+}

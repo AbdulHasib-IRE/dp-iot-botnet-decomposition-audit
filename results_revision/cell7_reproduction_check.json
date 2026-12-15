@@ -1,0 +1,67 @@
+{
+ "Danmini": {
+  "pool_rows": 60395,
+  "class_counts": [
+   40395,
+   2000,
+   2000,
+   2000,
+   2000,
+   2000,
+   2000,
+   2000,
+   2000,
+   2000,
+   2000
+  ],
+  "identical": {
+   "X_train": true,
+   "y_train": true,
+   "X_val": true,
+   "y_val": true,
+   "X_test": true,
+   "y_test": true
+  }
+ },
+ "Ecobee": {
+  "pool_rows": 33111,
+  "class_counts": [
+   13111,
+   2000,
+   2000,
+   2000,
+   2000,
+   2000,
+   2000,
+   2000,
+   2000,
+   2000,
+   2000
+  ],
+  "identical": {
+   "X_train": true,
+   "y_train": true,
+   "X_val": true,
+   "y_val": true,
+   "X_test": true,
+   "y_test": true
+  }
+ },
+ "CICIoT2023": {
+  "pool_rows": 26000,
+  "class_counts": [
+   20000,
+   2000,
+   2000,
+   2000
+  ],
+  "identical": {
+   "X_train": true,
+   "y_train": true,
+   "X_val": true,
+   "y_val": true,
+   "X_test": true,
+   "y_test": true
+  }
+ }
+}

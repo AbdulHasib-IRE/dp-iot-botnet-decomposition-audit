@@ -1,0 +1,199 @@
+{
+ "mode": "opacus_zero",
+ "seed": 42,
+ "batch_size": 110,
+ "epochs": 30,
+ "lr": 0.001,
+ "clip": 1.0,
+ "poisson": true,
+ "target_eps": null,
+ "eps_spent": null,
+ "noise_multiplier": 0.0,
+ "n_train": 18200,
+ "q": 0.006043956043956044,
+ "steps_per_epoch": 166,
+ "total_steps": 4980,
+ "best_epoch": 30,
+ "best_val_macro_f1": 0.8992261017121477,
+ "last_val_macro_f1": 0.8992261017121477,
+ "test_best": {
+  "accuracy": 0.9692307692307692,
+  "macro_f1": 0.9,
+  "macro_precision": 0.9,
+  "macro_recall": 0.9,
+  "per_class_f1": [
+   1.0,
+   0.8,
+   0.8,
+   1.0
+  ]
+ },
+ "test_last": {
+  "accuracy": 0.9692307692307692,
+  "macro_f1": 0.9,
+  "macro_precision": 0.9,
+  "macro_recall": 0.9,
+  "per_class_f1": [
+   1.0,
+   0.8,
+   0.8,
+   1.0
+  ]
+ },
+ "clip_fraction": 0.11350844106074381,
+ "mean_per_sample_grad_norm": 6.141519432810612,
+ "train_time_sec": 30.647516012191772,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.7871301946151688,
+   "val_macro_f1": 0.6728949597160749
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.39766416142144834,
+   "val_macro_f1": 0.6716791426079556
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.3679165915552392,
+   "val_macro_f1": 0.7371878015752229
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.4116821285471859,
+   "val_macro_f1": 0.7874772586587087
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.4523671640599348,
+   "val_macro_f1": 0.7597714994969081
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.5963817938085062,
+   "val_macro_f1": 0.7967824074231029
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.7291949620268431,
+   "val_macro_f1": 0.7906789857357541
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.7284327122461365,
+   "val_macro_f1": 0.7921387386323633
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.7471094250409718,
+   "val_macro_f1": 0.7865540017500359
+  },
+  {
+   "epoch": 10,
+   "train_loss": 0.7183664289852941,
+   "val_macro_f1": 0.7852044498607245
+  },
+  {
+   "epoch": 11,
+   "train_loss": 0.7555539346782558,
+   "val_macro_f1": 0.7943085581325107
+  },
+  {
+   "epoch": 12,
+   "train_loss": 0.7184679067458015,
+   "val_macro_f1": 0.7951235133781714
+  },
+  {
+   "epoch": 13,
+   "train_loss": 0.7142224666404436,
+   "val_macro_f1": 0.7943147922823263
+  },
+  {
+   "epoch": 14,
+   "train_loss": 0.656089027356132,
+   "val_macro_f1": 0.8011697424544271
+  },
+  {
+   "epoch": 15,
+   "train_loss": 0.6519136479999645,
+   "val_macro_f1": 0.8120854556360896
+  },
+  {
+   "epoch": 16,
+   "train_loss": 0.6521624306508575,
+   "val_macro_f1": 0.7944246846301218
+  },
+  {
+   "epoch": 17,
+   "train_loss": 0.5923993825037257,
+   "val_macro_f1": 0.8052772387368332
+  },
+  {
+   "epoch": 18,
+   "train_loss": 0.5957498770790646,
+   "val_macro_f1": 0.8177157362461591
+  },
+  {
+   "epoch": 19,
+   "train_loss": 0.5532643221408488,
+   "val_macro_f1": 0.82395317778106
+  },
+  {
+   "epoch": 20,
+   "train_loss": 0.5588468504979848,
+   "val_macro_f1": 0.8194211107171809
+  },
+  {
+   "epoch": 21,
+   "train_loss": 0.5423223278316928,
+   "val_macro_f1": 0.8245437806733212
+  },
+  {
+   "epoch": 22,
+   "train_loss": 0.5201715449073229,
+   "val_macro_f1": 0.8340157615943382
+  },
+  {
+   "epoch": 23,
+   "train_loss": 0.5124767049249396,
+   "val_macro_f1": 0.8433898838574179
+  },
+  {
+   "epoch": 24,
+   "train_loss": 0.5026987039719719,
+   "val_macro_f1": 0.8452129155042256
+  },
+  {
+   "epoch": 25,
+   "train_loss": 0.4773634643688747,
+   "val_macro_f1": 0.8673620827762246
+  },
+  {
+   "epoch": 26,
+   "train_loss": 0.4608417631586991,
+   "val_macro_f1": 0.8645683885193873
+  },
+  {
+   "epoch": 27,
+   "train_loss": 0.43416816139795694,
+   "val_macro_f1": 0.8456342414257849
+  },
+  {
+   "epoch": 28,
+   "train_loss": 0.4387279865724674,
+   "val_macro_f1": 0.8724825884487717
+  },
+  {
+   "epoch": 29,
+   "train_loss": 0.41288895609912024,
+   "val_macro_f1": 0.8917743416567214
+  },
+  {
+   "epoch": 30,
+   "train_loss": 0.3657669227076582,
+   "val_macro_f1": 0.8992261017121477
+  }
+ ],
+ "name": "mq_CICIoT2023_C_s42"
+}
