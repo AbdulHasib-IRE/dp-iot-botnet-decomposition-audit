@@ -4,6 +4,7 @@ title: "dp-iot-botnet-decomposition-audit: code and results for decomposing the 
 version: 2.0.0
 date-released: 2026-12-16
 license: MIT
+doi: "10.5281/zenodo.25258821"
 repository-code: "https://github.com/AbdulHasib-IRE/dp-iot-botnet-decomposition-audit"
 authors:
   - family-names: Hasib

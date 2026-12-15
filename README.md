@@ -1,8 +1,12 @@
 # dp-iot-botnet-decomposition-audit
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25258821.svg)](https://doi.org/10.5281/zenodo.25258821)
+
 Code and results for a controlled decomposition of the utility cost of differentially private training in IoT botnet detection. A single multilayer perceptron is trained with Adam inside the Opacus clipping-and-noise mechanism (DP-Adam) on two N-BaIoT devices (Danmini Doorbell, Ecobee Thermostat) and a Mirai/benign subset of CICIoT2023, and the private-training deficit is split into the steps that produce it: the Opacus wrapper, Poisson sampling, per-example clipping and noise. The revision adds matched sampling and step-budget controls, a validation-only clipping threshold, validation-only tuning of both models, five repeated splits and a capture-ordered split, with five seeds per configuration, paired tests, Holm correction and a fixed equivalence margin.
 
 Associated manuscript: *Decomposing the utility cost of differentially private IoT botnet detection: clipping, noise and training budget across splits and tuning* (in preparation for journal submission).
+
+Archived on Zenodo: [10.5281/zenodo.25258821](https://doi.org/10.5281/zenodo.25258821) (all versions; resolves to the latest).
 
 Author: Abdul Hasib ([ORCID 0009-0000-6630-4240](https://orcid.org/0009-0000-6630-4240)), Department of Internet of Things and Robotics Engineering, University of Frontier Technology, Bangladesh.
 
