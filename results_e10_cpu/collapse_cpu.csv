@@ -1,0 +1,9 @@
+arm,checkpoint,collapsed,runs
+B,test_best,0,5
+B,test_last,0,5
+A,test_best,0,5
+A,test_last,5,5
+Acust,test_best,1,5
+Acust,test_last,2,5
+GA,test_best,0,5
+GA,test_last,0,5
