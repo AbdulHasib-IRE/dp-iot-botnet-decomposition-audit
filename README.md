@@ -4,7 +4,7 @@
 
 Code and results for a controlled decomposition of the utility cost of differentially private training in IoT botnet detection. A single multilayer perceptron is trained with Adam inside the Opacus clipping-and-noise mechanism (DP-Adam) on two N-BaIoT devices (Danmini Doorbell, Ecobee Thermostat) and a Mirai/benign subset of CICIoT2023, and the private-training deficit is split into the steps that produce it: the Opacus wrapper, Poisson sampling, per-example clipping and noise. The revision adds matched sampling and step-budget controls, a validation-only clipping threshold, validation-only tuning of both models, five repeated splits and a capture-ordered split, with five seeds per configuration, paired tests, Holm correction and a fixed equivalence margin. Experiment E10 tests a fairness-aware clipping rule, DPSGD-Global-Adapt (Esipova et al., ICLR 2023), against standard clipping in one per-example training loop at eps = 1.
 
-Associated manuscript: *Where differentially private IoT botnet detectors lose attacks: a controlled decomposition and a test of fairness-aware clipping* (in preparation for journal submission).
+Associated manuscript: *Private IoT botnet detectors keep the alarm but lose the attack family: a controlled decomposition and a test of fairness-aware clipping* (in preparation for journal submission).
 
 Archived on Zenodo: [10.5281/zenodo.25258821](https://doi.org/10.5281/zenodo.25258821) (all versions; resolves to the latest).
 
@@ -21,7 +21,8 @@ Author: Abdul Hasib ([ORCID 0009-0000-6630-4240](https://orcid.org/0009-0000-663
 | `results_revision/` | One JSON file per revision run (723), the master tables, statistics, registry and split metadata |
 | `e10_global_adapt.py` | E10: arms B and Opacus A, own-loop standard clipping (Acust) and Global-Adapt (GA) at eps = 1, run on a CPU |
 | `e10_analyse.py` | E10 statistics: reproduction check against the GPU runs, paired tests with Holm correction, TOST, per-class recall, collapse counts |
-| `results_e10_cpu/` | One JSON file per E10 run (60) and the CSV files written by `e10_analyse.py` |
+| `alarm_vs_family.py` | Splits errors on attack flows into 'labelled benign' and 'wrong attack family': exact counts for E10, an upper bound for the GPU runs |
+| `results_e10_cpu/` | One JSON file per E10 run (60) and the CSV files written by `e10_analyse.py` and `alarm_vs_family.py` |
 | `requirements.txt` | Library versions recorded in the revision sessions |
 | `CITATION.cff`, `.zenodo.json` | Citation and archive metadata |
 
