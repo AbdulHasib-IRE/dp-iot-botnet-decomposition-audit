@@ -23,7 +23,7 @@ Author: Abdul Hasib ([ORCID 0009-0000-6630-4240](https://orcid.org/0009-0000-663
 | `e10_analyse.py` | E10 statistics: reproduction check against the GPU runs, paired tests with Holm correction, TOST, per-class recall, collapse counts |
 | `alarm_vs_family.py` | Splits errors on attack flows into 'labelled benign' and 'wrong attack family': exact counts for E10, an upper bound for the GPU runs |
 | `results_e10_cpu/` | One JSON file per E10 run (60) and the CSV files written by `e10_analyse.py` and `alarm_vs_family.py` |
-| `scaling_study/` | Second study: cleaning scripts, row-level splits, noise plan, private networks and trees, and all 3,550 network runs (see the section below) |
+| `scaling_study/` | Second study: cleaning scripts, row-level splits, noise plan, private networks and trees, and all runs (see the section below) |
 | `requirements.txt` | Library versions recorded in the revision sessions |
 | `CITATION.cff`, `.zenodo.json` | Citation and archive metadata |
 
@@ -94,14 +94,15 @@ Scope of the guarantee: for the private scalings (`ours`, `no_balance`, `flat_hi
 | `noise_plan.py`, `dp_plan.json` | Noise calibration (Opacus PRV accountant) and the settings of the 355 groups |
 | `5_private_networks_gpu.py` | The scaling methods and DP-Adam training on a GPU |
 | `dp_results.json.gz` | The 3,550 finished runs (10 seeds per group) with validation and test confusion matrices |
-| `statistics_networks.py` | Rebuilds `networks_summary.csv` and `networks_tests.csv` from the runs |
 | `private_trees.py`, `6_trees_tune.py`, `7_trees_final.py` | Private boosted trees after Maddock et al. (CCS 2022): model, tuning on validation data and final runs |
+| `trees_tune_all.jsonl`, `trees_best.json`, `trees_final_all.jsonl` | The 240 tuning runs, the chosen settings and the 710 final runs (10 seeds) with confusion matrices |
+| `statistics_all.py` | Rebuilds `summary.csv` and `tests.csv` from all runs |
 
 Datasets: nine N-BaIoT devices, CICIoT2023, RT-IoT2022, UNSW-NB15, CICIDS2017 (improved labels, and the original labels as a sensitivity set) and CIC IoT-DIAD 2024. None is redistributed.
 
-To check the network statistics: `cd scaling_study && python statistics_networks.py` (NumPy and SciPy, no data or GPU needed). To rerun: scripts 1 to 3 on Colab, then `4_build_data.py`, `noise_plan.py` and `5_private_networks_gpu.py`.
+To check the statistics: `cd scaling_study && python statistics_all.py` (NumPy and SciPy, no data or GPU needed). To rerun: scripts 1 to 3 on Colab, then `4_build_data.py`, `noise_plan.py` and scripts 5 to 7.
 
-Status: the network runs are complete. The tree runs are in progress and their results will be added when they finish. A first set of tree runs used full inverse-frequency class weights, which penalised the trees; it was discarded after the epsilon = 1 test scores had been read, and the trees are tuned again on validation data without weights.
+Protocol change: a first set of tree runs used full inverse-frequency class weights, which penalised the trees. It was discarded after the epsilon = 1 test scores had been read, and the trees were tuned again on validation data without class weights. Only the second set is included here.
 
 ## Privacy scope (first study)
 
