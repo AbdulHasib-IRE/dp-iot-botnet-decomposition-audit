@@ -4,7 +4,7 @@
 
 Code and results for a controlled decomposition of the utility cost of differentially private training in IoT botnet detection. A single multilayer perceptron is trained with Adam inside the Opacus clipping-and-noise mechanism (DP-Adam) on two N-BaIoT devices (Danmini Doorbell, Ecobee Thermostat) and a Mirai/benign subset of CICIoT2023, and the private-training deficit is split into the steps that produce it: the Opacus wrapper, Poisson sampling, per-example clipping and noise. The revision adds matched sampling and step-budget controls, a validation-only clipping threshold, validation-only tuning of both models, five repeated splits and a capture-ordered split, with five seeds per configuration, paired tests, Holm correction and a fixed equivalence margin. Experiment E10 tests a fairness-aware clipping rule, DPSGD-Global-Adapt (Esipova et al., ICLR 2023), against standard clipping in one per-example training loop at eps = 1.
 
-Associated manuscript: *Private IoT botnet detectors keep the alarm but lose the attack family: a controlled decomposition and a test of fairness-aware clipping* (in preparation for journal submission).
+A second, separate study was added in December 2026: private feature scaling for differentially private intrusion detection on six networks. It has its own data, code and runs, all in `scaling_study/`, and shares no result file with the first study.
 
 Archived on Zenodo: [10.5281/zenodo.25258821](https://doi.org/10.5281/zenodo.25258821) (all versions; resolves to the latest).
 
@@ -23,6 +23,7 @@ Author: Abdul Hasib ([ORCID 0009-0000-6630-4240](https://orcid.org/0009-0000-663
 | `e10_analyse.py` | E10 statistics: reproduction check against the GPU runs, paired tests with Holm correction, TOST, per-class recall, collapse counts |
 | `alarm_vs_family.py` | Splits errors on attack flows into 'labelled benign' and 'wrong attack family': exact counts for E10, an upper bound for the GPU runs |
 | `results_e10_cpu/` | One JSON file per E10 run (60) and the CSV files written by `e10_analyse.py` and `alarm_vs_family.py` |
+| `scaling_study/` | Second study: cleaning scripts, row-level splits, noise plan, private networks and trees, and all 3,550 network runs (see the section below) |
 | `requirements.txt` | Library versions recorded in the revision sessions |
 | `CITATION.cff`, `.zenodo.json` | Citation and archive metadata |
 
@@ -78,7 +79,31 @@ Global-Adapt uses C0 = 1, Z0 = 50, eta_Z = 0.1, tau = 1 and sigma2 = 10, the val
 
 Each run file stores the noise multiplier, the privacy spent, the share of clipped per-sample gradients, the best and last validation macro-F1, test accuracy, macro precision, macro recall, macro-F1 and per-class F1 at the best-validation and last-epoch checkpoints, and the per-epoch history. `stats_all.csv` holds the 168 paired tests (mean difference, 95% confidence interval, p, paired effect size, Holm-corrected p), `stats_tost.csv` the equivalence tests, `summary_tables.csv` the master tables and `registry.json` the protocol, accountant analysis and every summary in machine-readable form.
 
-## Privacy scope
+## Second study: `scaling_study/`
+
+Private networks are trained on fifteen datasets from six networks. The scaling arms share one training recipe and differ only in how the features are scaled; `old_setup` (the recipe of the first study) and the two non-private arms use their own. Budgets are record-level (epsilon, delta) with delta = 1e-5 (add or remove one record).
+
+Scope of the guarantee: for the private scalings (`ours`, `no_balance`, `flat_hist`, `bisection`, `private_meanvar`, `private_meannorm`, `private_robust`) the stated epsilon covers the scaling, the class counts and the training. `exact_z`, `z_adaptclip`, `z_globaladapt` and `old_setup` standardise with exact training means and deviations, so their epsilon does not cover that step; they are comparison arms. Hyperparameters were chosen on validation data without spending budget, for all arms alike.
+
+| File | What it holds |
+|---|---|
+| `1_clean_nbaiot.py`, `2_clean_unsw_rtiot.py`, `3_clean_cicids_diad.py` | Cleaning on Google Colab (CPU): clock columns, identifiers, exact duplicates and rows with two labels are removed |
+| `4_build_data.py` | Rebuilds the exact training, validation and test arrays from the cleaned files and `splits.npz` |
+| `splits.npz` | For each of the 669,200 rows: 8-byte hash of its features, class index and part (0 training, 1 validation, 2 test). No feature values |
+| `bundle_meta.json` | Shape, class counts and split sizes of the fifteen datasets |
+| `noise_plan.py`, `dp_plan.json` | Noise calibration (Opacus PRV accountant) and the settings of the 355 groups |
+| `5_private_networks_gpu.py` | The scaling methods and DP-Adam training on a GPU |
+| `dp_results.json.gz` | The 3,550 finished runs (10 seeds per group) with validation and test confusion matrices |
+| `statistics_networks.py` | Rebuilds `networks_summary.csv` and `networks_tests.csv` from the runs |
+| `private_trees.py`, `6_trees_tune.py`, `7_trees_final.py` | Private boosted trees after Maddock et al. (CCS 2022): model, tuning on validation data and final runs |
+
+Datasets: nine N-BaIoT devices, CICIoT2023, RT-IoT2022, UNSW-NB15, CICIDS2017 (improved labels, and the original labels as a sensitivity set) and CIC IoT-DIAD 2024. None is redistributed.
+
+To check the network statistics: `cd scaling_study && python statistics_networks.py` (NumPy and SciPy, no data or GPU needed). To rerun: scripts 1 to 3 on Colab, then `4_build_data.py`, `noise_plan.py` and `5_private_networks_gpu.py`.
+
+Status: the network runs are complete. The tree runs are in progress and their results will be added when they finish. A first set of tree runs used full inverse-frequency class weights, which penalised the trees; it was discarded after the epsilon = 1 test scores had been read, and the trees are tuned again on validation data without weights.
+
+## Privacy scope (first study)
 
 The guarantee is record-level, $(\epsilon, \delta)$ with $\delta = 10^{-5}$, computed by the Opacus PRV accountant over all training epochs. Standardisation statistics and class weights are computed from training data without noise, and the tuned configurations are the best of 24 private runs, so neither falls under the single-run guarantee. Checkpoint selection uses validation data only.
 
@@ -88,5 +113,6 @@ Code is released under the MIT licence (`LICENSE`). If you use this repository, 
 
 ## Changelog
 
+- **Unreleased** (December 2026): second study in `scaling_study/`.
 - **v2.0.0** (December 2026): revision experiments (`DP_IoT_Revision2027.ipynb`, `results_revision/`); original results moved to `results_original/`; notebook outputs cleared; the CICIoT2023 session token in the JOURNAL notebook replaced by a placeholder.
 - **v1.0.0** (August 2026): original notebooks and results.
