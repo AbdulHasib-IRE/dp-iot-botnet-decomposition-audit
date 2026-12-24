@@ -119,6 +119,7 @@ Code is released under the MIT licence (`LICENSE`). If you use this repository, 
 
 ## Changelog
 
-- **Unreleased** (December 2026): second study in `scaling_study/`; added runs, ten-class UNSW-NB15 check and inference cost; `4_build_data.py` now builds the one-hot columns of RT-IoT2022 and UNSW-NB15, without which those two sets could not be rebuilt.
+- **v3.0.0** (24 December 2026): second study in `scaling_study/`; added runs, ten-class UNSW-NB15 check and inference cost; `4_build_data.py` now builds the one-hot columns of RT-IoT2022 and UNSW-NB15, without which those two sets could not be rebuilt.
+- **v2.1.0** (December 2026): experiment E10 (`e10_global_adapt.py`, `e10_analyse.py`, `results_e10_cpu/`) and the split of attack errors into missed alarms and wrong families (`alarm_vs_family.py`).
 - **v2.0.0** (December 2026): revision experiments (`DP_IoT_Revision2027.ipynb`, `results_revision/`); original results moved to `results_original/`; notebook outputs cleared; the CICIoT2023 session token in the JOURNAL notebook replaced by a placeholder.
 - **v1.0.0** (August 2026): original notebooks and results.

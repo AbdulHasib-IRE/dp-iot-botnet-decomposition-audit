@@ -1,8 +1,8 @@
 {
-  "title": "dp-iot-botnet-decomposition-audit: code and results for decomposing the utility cost of differentially private IoT botnet detection",
+  "title": "dp-iot-botnet-decomposition-audit: code and results for differentially private intrusion detection on IoT and network traffic",
   "upload_type": "software",
-  "version": "2.0.0",
-  "description": "<p>Code and per-run results for a controlled decomposition of the utility cost of differentially private training (DP-Adam with the Opacus clipping-and-noise mechanism) in IoT botnet detection on two N-BaIoT devices and a CICIoT2023 Mirai/benign subset. The revision separates the Opacus wrapper, Poisson sampling, per-example clipping and noise, adds matched sampling and step-budget controls, validation-only clipping-threshold selection and tuning, five repeated splits and a capture-ordered split, with five seeds per configuration, paired tests, Holm correction and a fixed equivalence margin. The raw datasets are public and are not redistributed; the notebooks rebuild every split deterministically.</p>",
+  "version": "3.0.0",
+  "description": "<p>Code, row-level data splits and per-run results of two separate studies of differentially private intrusion detection.</p><p><b>Private feature scaling (folder scaling_study, added in version 3.0.0).</b> Differentially private networks are trained on fifteen cleaned datasets from six networks (N-BaIoT, CICIoT2023, RT-IoT2022, UNSW-NB15, CICIDS2017, CIC IoT-DIAD 2024) with ten seeds per setting. The runs cross two training recipes with exact and private feature scalings, including a private quantile encoding paid from the same privacy budget, and compare them with tuned private boosted trees at privacy budgets from 0.5 to 8. The folder holds the cleaning scripts, the row-level splits, the noise plan, 4,470 network runs, 960 tree runs, the inference cost measurements and the scripts that recompute every statistic.</p><p><b>Decomposition of clipping and noise (all other files).</b> A controlled decomposition of the utility cost of DP-Adam with the Opacus clipping-and-noise mechanism on two N-BaIoT devices and a CICIoT2023 Mirai/benign subset, with five seeds per configuration, paired tests, Holm correction and a fixed equivalence margin.</p><p>The raw datasets are public and are not redistributed.</p>",
   "creators": [
     {
       "name": "Hasib, Abdul",
@@ -14,10 +14,12 @@
   "access_right": "open",
   "keywords": [
     "differential privacy",
+    "network intrusion detection",
+    "private feature scaling",
+    "Internet of Things",
     "IoT botnet detection",
     "gradient clipping",
     "privacy accounting",
-    "intrusion detection",
     "N-BaIoT",
     "CICIoT2023"
   ]
