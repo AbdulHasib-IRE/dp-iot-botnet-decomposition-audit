@@ -96,13 +96,18 @@ Scope of the guarantee: for the private scalings (`ours`, `no_balance`, `flat_hi
 | `dp_results.json.gz` | The 3,550 finished runs (10 seeds per group) with validation and test confusion matrices |
 | `private_trees.py`, `6_trees_tune.py`, `7_trees_final.py` | Private boosted trees after Maddock et al. (CCS 2022): model, tuning on validation data and final runs |
 | `trees_tune_all.jsonl`, `trees_best.json`, `trees_final_all.jsonl` | The 240 tuning runs, the chosen settings and the 710 final runs (10 seeds) with confusion matrices |
-| `statistics_all.py` | Rebuilds `summary.csv` and `tests.csv` from all runs |
+| `statistics_all.py` | Rebuilds `summary.csv` and `tests.csv` from the main runs |
+| `8_extra_runs.py`, `extra_plan.json`, `extra_results.json.gz` | Runs added after the main comparison (118 groups, 920 runs, CPU): the missing cells of the recipe-by-scaling table, the new learning rate with the old batch, references without clipping and noise, the encoding stored with 64 levels, other noise levels for the scaling, and UNSW-NB15 with all ten classes |
+| `9_trees_unsw10.py`, `trees_unsw10.jsonl` | Private trees on UNSW-NB15 with all ten classes (10 runs) |
+| `splits_unsw10.npz`, `onehot_features.json` | Row hashes, classes and parts of the ten-class UNSW-NB15 set; names of the one-hot columns of RT-IoT2022 and UNSW-NB15 |
+| `cost_infer.c`, `cost_run.py`, `cost.json` | Model size and time per flow on one CPU core |
+| `statistics_extra.py` | Rebuilds `extra_summary.csv` and `extra_tests.csv` from the added runs |
 
 Datasets: nine N-BaIoT devices, CICIoT2023, RT-IoT2022, UNSW-NB15, CICIDS2017 (improved labels, and the original labels as a sensitivity set) and CIC IoT-DIAD 2024. None is redistributed.
 
-To check the statistics: `cd scaling_study && python statistics_all.py` (NumPy and SciPy, no data or GPU needed). To rerun: scripts 1 to 3 on Colab, then `4_build_data.py`, `noise_plan.py` and scripts 5 to 7.
+To check the statistics: `cd scaling_study && python statistics_all.py && python statistics_extra.py` (NumPy and SciPy, no data or GPU needed). To rerun: scripts 1 to 3 on Colab, then `4_build_data.py`, `noise_plan.py` and scripts 5 to 9.
 
-Protocol change: a first set of tree runs used full inverse-frequency class weights, which penalised the trees. It was discarded after the epsilon = 1 test scores had been read, and the trees were tuned again on validation data without class weights. Only the second set is included here.
+Protocol change: a first set of tree runs used full inverse-frequency class weights, which penalised the trees. It was discarded after the epsilon = 1 test scores had been read, and the trees were tuned again on validation data without class weights. Only the second set is included here. The added runs of script 8 were planned after the main test scores had been read and are exploratory.
 
 ## Privacy scope (first study)
 
@@ -114,6 +119,6 @@ Code is released under the MIT licence (`LICENSE`). If you use this repository, 
 
 ## Changelog
 
-- **Unreleased** (December 2026): second study in `scaling_study/`.
+- **Unreleased** (December 2026): second study in `scaling_study/`; added runs, ten-class UNSW-NB15 check and inference cost; `4_build_data.py` now builds the one-hot columns of RT-IoT2022 and UNSW-NB15, without which those two sets could not be rebuilt.
 - **v2.0.0** (December 2026): revision experiments (`DP_IoT_Revision2027.ipynb`, `results_revision/`); original results moved to `results_original/`; notebook outputs cleared; the CICIoT2023 session token in the JOURNAL notebook replaced by a placeholder.
 - **v1.0.0** (August 2026): original notebooks and results.
