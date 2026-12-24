@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software or its results, please cite it as below."
 title: "dp-iot-botnet-decomposition-audit: code and results for differentially private intrusion detection on IoT and network traffic"
-version: 3.0.0
-date-released: 2026-12-24
+version: 3.1.0
+date-released: 2026-12-25
 license: MIT
 doi: "10.5281/zenodo.25258821"
 repository-code: "https://github.com/AbdulHasib-IRE/dp-iot-botnet-decomposition-audit"

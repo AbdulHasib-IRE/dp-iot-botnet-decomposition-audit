@@ -101,13 +101,20 @@ Scope of the guarantee: for the private scalings (`ours`, `no_balance`, `flat_hi
 | `9_trees_unsw10.py`, `trees_unsw10.jsonl` | Private trees on UNSW-NB15 with all ten classes (10 runs) |
 | `splits_unsw10.npz`, `onehot_features.json` | Row hashes, classes and parts of the ten-class UNSW-NB15 set; names of the one-hot columns of RT-IoT2022 and UNSW-NB15 |
 | `cost_infer.c`, `cost_run.py`, `cost.json` | Model size and time per flow on one CPU core |
-| `statistics_extra.py` | Rebuilds `extra_summary.csv` and `extra_tests.csv` from the added runs |
+| `statistics_extra.py` | Rebuilds `extra_summary.csv` and `extra_tests.csv` from the runs of script 8 |
+| `splits_added.npz` | Five further random splits, the split by file position and the official UNSW-NB15 partition (0 training, 1 validation, 2 test), row by row in the order of `bundle.npz` from script 4 |
+| `10_added_plan.py`, `11_added_runs.py`, `added_plan.json`, `added_results.json.gz` | 382 groups, 2,090 runs on the CPU: new splits (stage A), clipping and noise one at a time (B), clipping norm 0.1 to 30 (C), epsilon 0.1 (D, G), later rows (E) and the shadow models of the membership attack (F) |
+| `12_forests.py`, `forests.jsonl` | Private random forest, random forest without privacy, and private boosted trees on the added splits and at epsilon 0.1 (415 runs) |
+| `13_membership.py`, `membership.json` | Likelihood-ratio and loss attack: AUC and true-positive rate at 1% false positives for each of 16 target models |
+| `14_explanations.py`, `explanations.json` | Integrated gradients: feature rankings, their agreement and the permutation check on five splits |
+| `15_accounting.py`, `accounting.json` | Noise that epsilon 1 requires against the number of training rows |
+| `statistics_added.py` | Rebuilds `added_summary.csv` and `added_tests.csv` and prints the attack and explanation summaries |
 
 Datasets: nine N-BaIoT devices, CICIoT2023, RT-IoT2022, UNSW-NB15, CICIDS2017 (improved labels, and the original labels as a sensitivity set) and CIC IoT-DIAD 2024. None is redistributed.
 
-To check the statistics: `cd scaling_study && python statistics_all.py && python statistics_extra.py` (NumPy and SciPy, no data or GPU needed). To rerun: scripts 1 to 3 on Colab, then `4_build_data.py`, `noise_plan.py` and scripts 5 to 9.
+To check the statistics: `cd scaling_study && python statistics_all.py && python statistics_extra.py && python statistics_added.py` (NumPy and SciPy, no data or GPU needed). To rerun: scripts 1 to 3 on Colab, then `4_build_data.py`, `noise_plan.py` and scripts 5 to 15.
 
-Protocol change: a first set of tree runs used full inverse-frequency class weights, which penalised the trees. It was discarded after the epsilon = 1 test scores had been read, and the trees were tuned again on validation data without class weights. Only the second set is included here. The added runs of script 8 were planned after the main test scores had been read and are exploratory.
+Protocol change: a first set of tree runs used full inverse-frequency class weights, which penalised the trees. It was discarded after the epsilon = 1 test scores had been read, and the trees were tuned again on validation data without class weights. Only the second set is included here. The runs of scripts 8 to 15 were planned after the main test scores had been read and are exploratory.
 
 ## Privacy scope (first study)
 
