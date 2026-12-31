@@ -110,13 +110,14 @@ Scope of the guarantee: for the private scalings (`ours`, `no_balance`, `flat_hi
 | `15_accounting.py`, `accounting.json` | Noise that epsilon 1 requires against the number of training rows |
 | `statistics_added.py` | Rebuilds `added_summary.csv` and `added_tests.csv` and prints the attack and explanation summaries |
 | `16_second_network.py`, `second_network_results.json.gz` | The comparison of exact z-scoring and the encoding at epsilon 1 on a second, larger network with hidden layers of 128, 64 and 32 units (28 groups, 140 runs on the CPU, seeds 1 to 5); settings copied from `dp_plan.json`, nothing tuned for this network |
+| `17_exact_ranks.py`, `exact_ranks_results.json.gz`, `statistics_exact_ranks.py` | Ranks without noise at epsilon 1: exact empirical ranks, exact counts on the public grid with one and with two trees, and the latter under the training noise of the private encoding (56 groups, 560 runs on the CPU, seeds 1 to 10); settings copied from `dp_plan.json`, nothing tuned. Separates the gain of the rank transform from the cost of estimating it privately |
 | `statistics_second.py` | Recomputes the comparison on the second network and its equivalence with the main network |
 
 Datasets: nine N-BaIoT devices, CICIoT2023, RT-IoT2022, UNSW-NB15, CICIDS2017 (improved labels, and the original labels as a sensitivity set) and CIC IoT-DIAD 2024. None is redistributed.
 
-To check the statistics: `cd scaling_study && python statistics_all.py && python statistics_extra.py && python statistics_added.py && python statistics_second.py` (NumPy and SciPy, no data or GPU needed). To rerun: scripts 1 to 3 on Colab, then `4_build_data.py`, `noise_plan.py` and scripts 5 to 16.
+To check the statistics: `cd scaling_study && python statistics_all.py && python statistics_extra.py && python statistics_added.py && python statistics_second.py && python statistics_exact_ranks.py` (NumPy and SciPy, no data or GPU needed). To rerun: scripts 1 to 3 on Colab, then `4_build_data.py`, `noise_plan.py` and scripts 5 to 17.
 
-Protocol change: a first set of tree runs used full inverse-frequency class weights, which penalised the trees. It was discarded after the epsilon = 1 test scores had been read, and the trees were tuned again on validation data without class weights. Only the second set is included here. The runs of scripts 8 to 16 were planned after the main test scores had been read and are exploratory.
+Protocol change: a first set of tree runs used full inverse-frequency class weights, which penalised the trees. It was discarded after the epsilon = 1 test scores had been read, and the trees were tuned again on validation data without class weights. Only the second set is included here. The runs of scripts 8 to 17 were planned after the main test scores had been read and are exploratory.
 
 ## Privacy scope (first study)
 
@@ -128,6 +129,7 @@ Code is released under the MIT licence (`LICENSE`). If you use this repository, 
 
 ## Changelog
 
+- **v3.3.0** (31 December 2026): `scaling_study/` gains script 17 and its results: exact ranks beside their private estimate at epsilon 1 (560 runs), with `statistics_exact_ranks.py`.
 - **v3.2.0** (30 December 2026): `scaling_study/` gains script 16 and its results: the comparison of exact z-scoring and the encoding at epsilon 1 on a second, larger network (140 runs), with `statistics_second.py`.
 - **v3.1.0** (25 December 2026): `scaling_study/` gains scripts 10 to 15 and their results: five further random splits, a split by file position, clipping and noise one at a time, a clipping-norm sweep, epsilon 0.1, a private random forest, a membership attack and an analysis of explanations.
 - **v3.0.0** (24 December 2026): second study in `scaling_study/`; added runs, ten-class UNSW-NB15 check and inference cost; `4_build_data.py` now builds the one-hot columns of RT-IoT2022 and UNSW-NB15, without which those two sets could not be rebuilt.
